@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Freight Flick</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            width: 300px;
+            padding: 15px;
+            margin: 0;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+        h2 {
+            margin-top: 0;
+            font-size: 18px;
+            color: #2196F3;
+            border-bottom: 2px solid #2196F3;
+            padding-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logout-btn {
+            font-size: 12px;
+            color: #dc3545;
+            cursor: pointer;
+            text-decoration: underline;
+            border: none;
+            background: none;
+            padding: 0;
+        }
+        .form-group {
+            margin-bottom: 12px;
+        }
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+        input, select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #2196F3;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+        button:hover {
+            background-color: #0b7dda;
+        }
+        .btn-success {
+            background-color: #4CAF50;
+        }
+        .btn-success:hover {
+            background-color: #45a049;
+        }
+        .btn-secondary {
+            background-color: #6c757d;
+            margin-top: 10px;
+        }
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+        .status {
+            margin-top: 10px;
+            font-size: 12px;
+            text-align: center;
+            min-height: 15px;
+        }
+        .hidden {
+            display: none !important;
+        }
+        .tab-link {
+            font-size: 13px;
+            color: #2196F3;
+            text-align: center;
+            display: block;
+            margin-top: 10px;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <h2>
+        Freight Flick
+        <button id="logoutBtn" class="logout-btn hidden">Logout</button>
+    </h2>
+    
+    <!-- AUTH SECTION -->
+    <div id="authSection">
+        <div id="loginForm">
+            <div class="form-group">
+                <label for="loginEmail">Email</label>
+                <input type="email" id="loginEmail" placeholder="email@example.com">
+            </div>
+            <div class="form-group">
+                <label for="loginPassword">Password</label>
+                <input type="password" id="loginPassword" placeholder="Password">
+            </div>
+            <button id="btnDoLogin">Login</button>
+            <span class="tab-link" id="showRegister">Need an account? Register</span>
+        </div>
+
+        <div id="registerForm" class="hidden">
+            <div class="form-group">
+                <label for="regEmail">Email</label>
+                <input type="email" id="regEmail" placeholder="email@example.com">
+            </div>
+            <div class="form-group">
+                <label for="regPassword">Password</label>
+                <input type="password" id="regPassword" placeholder="Password">
+            </div>
+            <button id="btnDoRegister" class="btn-success">Register</button>
+            <span class="tab-link" id="showLogin">Already have an account? Login</span>
+        </div>
+    </div>
+
+    <!-- MAIN APP SECTION -->
+    <div id="mainSection" class="hidden">
+        <div class="form-group">
+            <label for="minRate">Min Rate per Mile ($)</label>
+            <input type="number" id="minRate" step="0.01" min="0" placeholder="e.g. 2.50">
+        </div>
+
+        <div class="form-group">
+            <label for="truckType">Truck Type</label>
+            <select id="truckType">
+                <option value="Dry Van">Dry Van</option>
+                <option value="Reefer">Reefer</option>
+                <option value="Flatbed">Flatbed</option>
+            </select>
+        </div>
+
+        <button id="saveBtn" class="btn-success">Save Preferences</button>
+        <button id="openDashboardBtn" class="btn-secondary">Open Web Dashboard</button>
+    </div>
+
+    <div id="statusMessage" class="status"></div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

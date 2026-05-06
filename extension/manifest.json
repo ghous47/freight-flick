@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Freight Flick",
+  "version": "1.0",
+  "description": "Intelligent dispatch assistant for load boards.",
+  "permissions": [
+    "storage",
+    "notifications",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:8000/*",
+    "<all_urls>" 
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "css": ["content.css"],
+      "js": ["highlighting.js", "insights.js", "content.js"],
+      "all_frames": true
+    }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html"
+  }
+}

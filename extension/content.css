@@ -1,0 +1,203 @@
+/* Styling for matched loads and injected buttons */
+.flick-matched-load {
+    border: 1px solid rgba(76, 175, 80, 0.4) !important;
+    background: linear-gradient(90deg, rgba(76, 175, 80, 0.15) 0%, rgba(255, 255, 255, 0) 100%) !important;
+    border-left: 8px solid #4CAF50 !important;
+    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.1), inset 0 0 20px rgba(76, 175, 80, 0.08) !important;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    position: relative !important;
+    animation: flick-pulse 2s infinite ease-in-out;
+}
+
+.flick-row-active {
+    z-index: 10001 !important; /* Ensure active row is on top of everything */
+}
+
+.flick-row-active .flick-call-btn,
+.flick-row-active .flick-insights-toggle {
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+@keyframes flick-pulse {
+    0% { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05), inset 0 0 15px rgba(76, 175, 80, 0.05); }
+    50% { box-shadow: 0 4px 20px rgba(76, 175, 80, 0.15), inset 0 0 20px rgba(76, 175, 80, 0.1); }
+    100% { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05), inset 0 0 15px rgba(76, 175, 80, 0.05); }
+}
+
+.flick-match-badge {
+    position: absolute;
+    top: 5px;
+    left: 10px;
+    background: #4CAF50;
+    color: white;
+    font-size: 9px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 10px;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    pointer-events: none;
+}
+
+.flick-call-btn {
+    display: inline-block;
+    padding: 4px 10px;
+    background-color: #2196F3;
+    color: white !important;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 1000;
+    white-space: nowrap;
+}
+
+.flick-call-btn:hover {
+    background-color: #1976D2;
+}
+
+/* Insights Container & Toggle */
+.flick-insights-container {
+    display: inline-block;
+    position: relative;
+}
+
+/* Actions Container - Stacked Vertically */
+.flick-actions-container {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    z-index: 9999;
+}
+
+.flick-call-btn, .flick-insights-toggle {
+    min-width: 90px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.flick-insights-toggle {
+    padding: 4px 10px;
+    background: linear-gradient(135deg, #FF9800 0%, #F57C00 100%);
+    color: white !important;
+    border: none;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.flick-insights-toggle:hover {
+    transform: scale(1.05);
+    background: linear-gradient(135deg, #F57C00 0%, #E65100 100%);
+}
+
+/* Insights Panel */
+.flick-insights-panel {
+    position: absolute;
+    top: 50%;
+    right: 100%; /* Move to left of toggle */
+    margin-right: 25px; /* Clear space for the buttons */
+    transform: translateY(-50%);
+    width: 280px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    z-index: 9999;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+    color: #333;
+    overflow: hidden;
+    animation: flickFadeIn 0.3s ease;
+}
+
+@keyframes flickFadeIn {
+    from { opacity: 0; transform: translateX(15px) translateY(-50%); }
+    to { opacity: 1; transform: translateX(0) translateY(-50%); }
+}
+
+.flick-hidden {
+    display: none !important;
+}
+
+.flick-insights-header {
+    background: #f8f9fa;
+    padding: 10px 15px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.flick-market-rate {
+    color: #2e7d32;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.flick-close-btn {
+    font-size: 20px;
+    font-weight: bold;
+    color: #999;
+    cursor: pointer;
+    line-height: 1;
+    transition: color 0.2s, transform 0.2s;
+    padding: 2px 5px;
+}
+
+.flick-close-btn:hover {
+    color: #d32f2f;
+    transform: scale(1.2);
+}
+
+.flick-insights-body {
+    padding: 15px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.flick-tips-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.flick-tips-list li {
+    margin-bottom: 10px;
+    line-height: 1.4;
+    font-size: 13px;
+    padding-left: 5px;
+}
+
+.flick-insights-footer {
+    padding: 8px 15px;
+    background: #444;
+    color: #aaa;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+.flick-loader {
+    padding: 20px;
+    text-align: center;
+    color: #666;
+    font-style: italic;
+}
+
+.flick-error {
+    padding: 15px;
+    color: #d32f2f;
+    font-weight: 500;
+}

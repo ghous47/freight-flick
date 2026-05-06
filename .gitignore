@@ -1,0 +1,27 @@
+# Python virtual environments
+.venv/
+venv/
+backend/venv/
+
+# Python cache
+**/__pycache__/
+*.pyc
+
+# Databases
+backend/*.db
+
+# Logs
+*.log
+backend/*.log
+
+# VS Code
+.vscode/
+
+# Project specific
+scratch/
+extracted_srs.txt
+"Freight Flick 1.5.1.docx"
+
+# OS specific
+.DS_Store
+Thumbs.db
