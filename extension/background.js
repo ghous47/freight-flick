@@ -36,7 +36,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
                 if (data.isMatch) {
                     chrome.notifications.create({
                         type: 'basic',
-                        iconUrl: 'icon.png', // Placeholder icon
+                        iconUrl: 'icons/icon128.png',
                         title: 'New High-Paying Load!',
                         message: `${message.data.origin} to ${message.data.destination} for $${message.data.rate}`
                     });

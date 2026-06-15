@@ -2,29 +2,65 @@
   "manifest_version": 3,
   "name": "Freight Flick",
   "version": "1.0",
-  "description": "Intelligent dispatch assistant for load boards.",
+  "description": "Filters, highlights, and adds quick broker contact buttons to matching listings on supported load boards.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
   "permissions": [
     "storage",
-    "notifications",
-    "activeTab",
-    "scripting"
+    "notifications"
   ],
   "host_permissions": [
     "http://127.0.0.1:8000/*",
-    "<all_urls>" 
+    "*://*.trucksmarter.com/*",
+    "*://*.dat.com/*",
+    "*://*.truckstop.com/*",
+    "*://*.123loadboard.com/*",
+    "*://*.truckerpath.com/*",
+    "*://*.convoy.com/*",
+    "*://*.uberfreight.com/*",
+    "*://*.shipwell.com/*",
+    "*://*.relay.amazon.com/*",
+    "*://*.nexttrucking.com/*",
+    "*://*.chrobinson.com/*",
+    "*://*.tql.com/*",
+    "*://*.jbhunt.com/*",
+    "*://*.rxo.com/*"
   ],
   "background": {
     "service_worker": "background.js"
   },
   "content_scripts": [
     {
-      "matches": ["<all_urls>"],
+      "matches": [
+        "*://*.trucksmarter.com/*",
+        "*://*.dat.com/*",
+        "*://*.truckstop.com/*",
+        "*://*.123loadboard.com/*",
+        "*://*.truckerpath.com/*",
+        "*://*.convoy.com/*",
+        "*://*.uberfreight.com/*",
+        "*://*.shipwell.com/*",
+        "*://*.relay.amazon.com/*",
+        "*://*.nexttrucking.com/*",
+        "*://*.chrobinson.com/*",
+        "*://*.tql.com/*",
+        "*://*.jbhunt.com/*",
+        "*://*.rxo.com/*"
+      ],
       "css": ["content.css"],
       "js": ["highlighting.js", "insights.js", "content.js"],
       "all_frames": true
     }
   ],
   "action": {
-    "default_popup": "popup/popup.html"
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
   }
 }
